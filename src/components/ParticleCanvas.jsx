@@ -43,8 +43,9 @@ export default function ParticleCanvas({ className = '' }) {
         ctx.fill()
       }
       update() {
-        if (this.x + this.r > canvas.width || this.x - this.r < 0) this.dx = -this.dx
-        if (this.y + this.r > canvas.height || this.y - this.r < 0) this.dy = -this.dy
+        if (this.x - this.r > canvas.width) this.x = 0
+        if (this.x + this.r < 0) this.x = canvas.width
+        if (this.y > canvas.height) { this.y = 0; this.x = Math.random() * canvas.width }
         this.x += this.dx; this.y += this.dy
         this.draw()
       }
@@ -53,13 +54,15 @@ export default function ParticleCanvas({ className = '' }) {
     // 初始化粒子群：根据当前尺寸随机分布
     function init() {
       particlesRef.current = []
-      const num = 80
+      // 桌面/移动端不同粒子数量：桌面 150，手机 80
+      const isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches
+      const num = isMobile ? 80 : 150
       for (let i = 0; i < num; i++) {
-        const r = Math.random() * 2 + 1
+        const r = Math.random() * 2.5 + 1
         const x = Math.random() * (canvas.width - r * 2) + r
         const y = Math.random() * (canvas.height - r * 2) + r
-        const dx = (Math.random() - 0.5) * 0.5
-        const dy = (Math.random() - 0.5) * 0.5
+        const dx = (Math.random() - 1) * 1
+        const dy = (Math.random() + 2 ) * 1
         particlesRef.current.push(new Particle(x, y, dx, dy, r, 'rgba(255,255,255,0.5)'))
       }
     }

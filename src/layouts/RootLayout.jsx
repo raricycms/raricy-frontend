@@ -12,8 +12,8 @@ export default function RootLayout() {
         <div className="container header-inner">
           {/* 品牌区域：回到首页 */}
           <Link to="/" className="brand" aria-label="Raricy.com 首页">
-            <span className="brand-mark" aria-hidden>R</span>
-            <span className="brand-text">Raricy · 智明阁</span>
+            <img src="/favicon.png" alt="Raricy.com 首页" className="brand-icon" width={40} height={40}/>
+            <span className="brand-text">Raricy.com · 智慧河</span>
           </Link>
           {/* 主导航：NavLink 可自动标记激活态 */}
           <nav className="site-nav" aria-label="主导航">
@@ -34,7 +34,7 @@ export default function RootLayout() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span className="small">© {new Date().getFullYear()} Raricy.com</span>
-          <span className="small">你是不是正在找清醒温柔的网站？也许就在这里。</span>
+          <span className="small">你是不是正在聪明山的网站？不在这儿哦。</span>
         </div>
       </footer>
     </div>

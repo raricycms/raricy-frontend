@@ -23,7 +23,7 @@ export default function Home() {
         <div className="container hero-content">
           <div className="hero-grid">
             <div className="hero-text">
-              <h1 className="hero-title">智明阁</h1>
+              <h1 className="hero-title">智慧河</h1>
               <p className="hero-sub">{titles[idx]} · 让界面发光</p>
               <p className="hero-desc">欢迎来到 Raricy.com 的主页。在这里你可以进入网站的大部分页面。</p>
               <div className="hero-cta">
