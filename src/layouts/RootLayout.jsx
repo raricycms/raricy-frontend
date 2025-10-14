@@ -1,4 +1,4 @@
-import { NavLink, Outlet, Link } from 'react-router-dom'
+import { Outlet, Link } from 'react-router-dom'
 
 // 根布局：应用的公共框架
 // - Header：品牌 + 主导航
@@ -15,13 +15,7 @@ export default function RootLayout() {
             <img src="/favicon.png" alt="Raricy.com 首页" className="brand-icon" width={40} height={40}/>
             <span className="brand-text">Raricy.com · 智慧河</span>
           </Link>
-          {/* 主导航：NavLink 可自动标记激活态 */}
-          <nav className="site-nav" aria-label="主导航">
-            <NavLink to="/story" className="nav-link">故事</NavLink>
-            <NavLink to="/game" className="nav-link">游戏</NavLink>
-            <NavLink to="/blog" className="nav-link">博客</NavLink>
-            <NavLink to="/tools" className="nav-link">工具</NavLink>
-          </nav>
+          {/* 精简：暂不展示主导航 */}
         </div>
       </header>
 
@@ -34,7 +28,7 @@ export default function RootLayout() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span className="small">© {new Date().getFullYear()} Raricy.com</span>
-          <span className="small">你是不是正在聪明山的网站？不在这儿哦。</span>
+          <span className="small">你是不是正在找聪明山的网站？不在这儿哦。</span>
         </div>
       </footer>
     </div>

@@ -7,10 +7,6 @@ import './index.css'
 // 布局与页面：采用“根布局 + 子页面”形式，便于扩展新路由
 import RootLayout from './layouts/RootLayout.jsx'
 import Home from './pages/Home.jsx'
-import Story from './pages/Story.jsx'
-import Game from './pages/Game.jsx'
-import Blog from './pages/Blog.jsx'
-import Tools from './pages/Tools.jsx'
 
 // 使用 BrowserRouter 进行前端路由控制：
 // - 顶层渲染 RootLayout（包含头部/底部与 <Outlet />）
@@ -20,13 +16,8 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<RootLayout />}> 
-          {/* index = 首页 */}
+          {/* index = 首页，仅保留主页 */}
           <Route index element={<Home />} />
-          {/* 内容分区：故事/游戏/博客/工具 */}
-          <Route path="story" element={<Story />} />
-          <Route path="game" element={<Game />} />
-          <Route path="blog" element={<Blog />} />
-          <Route path="tools" element={<Tools />} />
         </Route>
       </Routes>
     </BrowserRouter>
