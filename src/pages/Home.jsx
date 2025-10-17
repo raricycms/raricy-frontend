@@ -25,11 +25,63 @@ export default function Home() {
               <p className="hero-sub">{titles[idx]} · {subtitles[idx]}</p>
               <p className="hero-desc">欢迎来到 Raricy.com 的主页。</p>
             </div>
-            {/* 
-            <div className="hero-visual" aria-hidden="true">
-              <LightbulbIcon className="lightbulb" />
+          </div>
+        </div>
+      </section>
+
+      {/* 探索区域 */}
+      <section className="features-section" id="features">
+        <div className="container">
+          <div className="features-header">
+            <h2 className="features-title">探索</h2>
+            <p className="features-subtitle">以下是此网站的核心内容。</p>
+          </div>
+
+          <div className="features-grid">
+            <div className="feature-card content-type-1">
+              <div className="feature-card-body">
+                <div className="feature-icon">📝</div>
+                <h4 className="feature-card-title">文章/故事</h4>
+                <p className="feature-card-text">学习与分享。</p>
+                <a href="/articles" className="feature-btn">开始阅读</a>
+              </div>
             </div>
-             */}
+
+            <div className="feature-card content-type-2">
+              <div className="feature-card-body">
+                <div className="feature-icon">🧪</div>
+                <h4 className="feature-card-title">测试/测评</h4>
+                <p className="feature-card-text">认识你自己</p>
+                <a href="/tests" className="feature-btn">开始测试</a>
+              </div>
+            </div>
+
+            <div className="feature-card content-type-3">
+              <div className="feature-card-body">
+                <div className="feature-icon">📊</div>
+                <h4 className="feature-card-title">问卷调查</h4>
+                <p className="feature-card-text">感谢您的付出</p>
+                <a href="/surveys" className="feature-btn">参与调查</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 渐变过渡区域 - 添加自然的渐变 */}
+      {/*<div className="gradient-transition"></div>*/}
+      
+      {/* 其他链接区域 */}
+      <section className="other-links-section">
+        <div className="container">
+          <div className="other-links-content">
+            <h2 className="other-links-title">其它链接</h2>
+            <div className="link-card smart-mountain-card">
+              <a href="https://raricy.com" target="_blank" rel="noopener noreferrer" className="smart-mountain-link">
+                <h3>聪明山</h3>
+                <p>访问我们的主网站</p>
+              </a>
+            </div>
           </div>
         </div>
       </section>

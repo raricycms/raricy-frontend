@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 // 轻量粒子背景：独立于页面内容，适合作为装饰性动效层
 // - 自动适配容器尺寸变化
 // - 页面不可见时暂停动画，节省性能
-export default function ParticleCanvas({ className = '' }) {
+export default function ParticleCanvas({ className = '', darkMode = true }) {
   const canvasRef = useRef(null)
   const rafRef = useRef(0)
   const particlesRef = useRef([])
@@ -147,7 +147,11 @@ export default function ParticleCanvas({ className = '' }) {
         const f = Math.random() * 0.001 + 0.001
         const dx = (Math.random() - 0.8) * 1
         const dy = (Math.random() + 2 ) * 1
-        particlesRef.current.push(new Particle(x, y, dx, dy, r, f, 'rgba(255,255,255,0.5)'))
+        // 根据darkMode属性设置粒子颜色
+        const particleColor = darkMode ? 
+          'rgba(255,255,255,0.5)' : // 深色背景下使用白色粒子
+          'rgba(0,0,0,0.3)'; // 浅色背景下使用深色粒子
+        particlesRef.current.push(new Particle(x, y, dx, dy, r, f, particleColor))
       }
     }
 

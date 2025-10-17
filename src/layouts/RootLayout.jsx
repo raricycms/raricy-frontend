@@ -1,9 +1,8 @@
+// 根布局组件：定义应用的整体页面结构
 import { Outlet, Link } from 'react-router-dom'
+import Header from '../components/common/Header'
+import Footer from '../components/common/Footer'
 
-// 根布局：应用的公共框架
-// - Header：品牌 + 主导航
-// - <Outlet />：渲染当前路由对应的子页面
-// - Footer：底部版权与标语
 export default function RootLayout() {
   return (
     <div className="app-root">
@@ -15,20 +14,20 @@ export default function RootLayout() {
             <img src="/favicon.png" alt="Raricy.com 首页" className="brand-icon" width={40} height={40}/>
             <span className="brand-text">Raricy.com · 智慧河</span>
           </Link>
-          {/* 精简：暂不展示主导航 */}
+          {/* 主导航：三个功能链接 */}
+          <Header />
         </div>
       </header>
 
       {/* 子页面出口 */}
-      <main>
+      <main className="site-main">
         <Outlet />
       </main>
 
       {/* 站点底部 */}
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span className="small">© {new Date().getFullYear()} Raricy.com</span>
-          <span className="small">你是不是正在找聪明山的网站？不在这儿哦。</span>
+          <Footer />
         </div>
       </footer>
     </div>
